@@ -1,0 +1,280 @@
+/* Import a modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #06192E; /* Changed to dark blue */
+    color: #FFFFFF; /* Changed to white */
+    font-family: 'Roboto', sans-serif;
+    /* Center the content on the page */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    /* Removed overflow: hidden to allow scrolling */
+    margin: 0;
+}
+
+.container {
+    background-color: #06192E; /* Changed to dark blue */
+    box-shadow: 0px 2px 10px rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    width: 350px;
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ACB6BC; /* Added a subtle border */
+    /* Allows the container to scroll on overflow */
+    overflow-y: auto;
+    max-height: 100vh;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result-container {
+    background-color: rgba(78, 174, 71, 0.2); /* Semi-transparent vibrant green */
+    color: #FFFFFF; /* White text on password */
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    position: relative; /* This is crucial for absolute positioning of the confirmation message */
+    font-size: 18px;
+    letter-spacing: 1px;
+    padding: 12px 10px;
+    min-height: 50px;
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border: 1px solid #4EAE47; /* Vibrant green border */
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.result-container #result {
+    max-width: calc(100% - 60px);
+}
+
+.result-container .btn {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: 40px;
+    font-size: 14px;
+    margin-left: 10px;
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.btn {
+    border: none;
+    background-color: #4EAE47; /* Vibrant green button background */
+    color: #FFFFFF; /* White button text */
+    font-size: 16px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #63d15b; /* A slightly lighter green for hover effect */
+}
+
+.btn-large {
+    display: block;
+    width: 100%;
+    font-size: 20px;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+.setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    color: #ACB6BC; /* Cool gray for labels */
+}
+
+/* New styling for the custom character input field */
+.custom-input {
+    display: none; /* Hidden by default */
+}
+
+.custom-input.visible {
+    display: flex; /* Displayed when the checkbox is checked */
+}
+
+#custom-chars {
+    width: 150px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #ACB6BC;
+    color: #FFFFFF;
+    padding: 5px;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* New CSS for the strength indicator */
+.strength-container {
+    margin: 20px 0 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.strength-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #ACB6BC; /* Cool gray for background */
+    border-radius: 5px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+#strength-text {
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #ACB6BC;
+}
+
+/* New CSS for the history section */
+.history-container {
+    margin-top: 30px;
+}
+
+.history-title {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ACB6BC;
+}
+
+#password-history {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(78, 174, 71, 0.1);
+    border: 1px solid rgba(78, 174, 71, 0.3);
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.history-password {
+    color: #ACB6BC;
+    font-size: 14px;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.copy-history-btn {
+    background-color: transparent;
+    color: #4EAE47;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.copy-history-btn:hover {
+    color: #63d15b;
+}
+
+/* New CSS for the copy confirmation message */
+.copy-confirm {
+    position: absolute; /* Changed to absolute */
+    top: 50px; /* Position it below the copy button */
+    right: 5px;
+    background-color: #4EAE47;
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 5px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    pointer-events: none; /* Prevents it from blocking clicks on elements behind it */
+}
+
+.copy-confirm.show {
+    opacity: 1;
+}
+
+/* New styling for the generator toggle switch */
+.generator-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ACB6BC;
+    transition: .4s;
+}
+
+.toggle-switch .slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+.toggle-switch input:checked + .slider {
+    background-color: #4EAE47;
+}
+
+.toggle-switch input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.toggle-switch .slider.round {
+    border-radius: 34px;
+}
+
+.toggle-switch .slider.round:before {
+    border-radius: 50%;
+}
+
+.toggle-label {
+    margin-left: 10px;
+    color: #ACB6BC;
+}
+
+.options-section.hidden {
+    display: none;
+}

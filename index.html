@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator V2</title>
+    <!-- Link to the custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 class="title">Password Generator</h2>
+        <!-- Generator type toggles -->
+        <div class="generator-toggle-container">
+            <label class="toggle-switch">
+                <input type="checkbox" id="passphrase-toggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="toggle-label">Passphrase Generator</span>
+        </div>
+        <div class="generator-toggle-container">
+            <label class="toggle-switch">
+                <input type="checkbox" id="memorable-toggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="toggle-label">Memorable Password</span>
+        </div>
+
+        <!-- Password display and copy button -->
+        <div class="result-container">
+            <span id="result"></span>
+            <button class="btn" id="clipboard">
+                <!-- Font Awesome clipboard icon -->
+                <i class="fas fa-clipboard"></i>
+                Copy
+            </button>
+            <!-- The new copy confirmation message -->
+            <div id="copy-confirm" class="copy-confirm">Password Copied!</div>
+        </div>
+        
+        <!-- Password Generator Section -->
+        <div id="password-options" class="options-section">
+            <div class="settings">
+                <div class="setting">
+                    <!-- Changed to a slider with a display for the length -->
+                    <label for="length">Password length: <span id="length-value">12</span></label>
+                    <input type="range" id="length" min="4" max="20" value="12">
+                </div>
+                <div class="setting">
+                    <label for="uppercase">Include uppercase letters</label>
+                    <input type="checkbox" id="uppercase" checked>
+                </div>
+                <div class="setting">
+                    <label for="lowercase">Include lowercase letters</label>
+                    <input type="checkbox" id="lowercase" checked>
+                </div>
+                <div class="setting">
+                    <label for="numbers">Include numbers</label>
+                    <input type="checkbox" id="numbers" checked>
+                </div>
+                <div class="setting">
+                    <label for="symbols">Include symbols</label>
+                    <input type="checkbox" id="symbols" checked>
+                </div>
+                <!-- New custom character field -->
+                <div class="setting">
+                    <label for="custom-chars-checkbox">Include custom characters</label>
+                    <input type="checkbox" id="custom-chars-checkbox">
+                </div>
+                <div class="setting custom-input">
+                    <label for="custom-chars">Characters:</label>
+                    <input type="text" id="custom-chars" placeholder="e.g., #$!@">
+                </div>
+            </div>
+        </div>
+
+        <!-- Passphrase Generator Section -->
+        <div id="passphrase-options" class="options-section hidden">
+            <div class="settings">
+                <div class="setting">
+                    <label for="word-count">Number of words: <span id="word-count-value">4</span></label>
+                    <input type="range" id="word-count" min="3" max="8" value="4">
+                </div>
+                <div class="setting">
+                    <label for="separator">Separator</label>
+                    <input type="text" id="separator" value="-" placeholder="e.g., -, _, or space">
+                </div>
+                <div class="setting">
+                    <label for="capitalize">Capitalize first letter</label>
+                    <input type="checkbox" id="capitalize">
+                </div>
+            </div>
+        </div>
+
+        <!-- Memorable Password Section -->
+        <div id="memorable-options" class="options-section hidden">
+            <div class="settings">
+                <p class="memorable-instructions">
+                    A memorable password combines two random words with a number and a symbol.
+                </p>
+                <div class="setting">
+                    <label for="memorable-separator">Separator</label>
+                    <input type="text" id="memorable-separator" value="-" placeholder="e.g., -, _, or space">
+                </div>
+                <div class="setting">
+                    <label for="memorable-capitalize">Capitalize first letter</label>
+                    <input type="checkbox" id="memorable-capitalize" checked>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strength indicator section -->
+        <div class="strength-container">
+            <label>Password Strength: <span id="strength-text"></span></label>
+            <div class="strength-bar" id="strength-bar"></div>
+        </div>
+        <!-- Generate button -->
+        <button class="btn btn-large" id="generate">
+            Generate Password
+        </button>
+        <!-- New section for password history -->
+        <div class="history-container">
+            <h3 class="history-title">Recently Generated</h3>
+            <ul id="password-history"></ul>
+            <!-- New Clear History button -->
+            <button class="btn" id="clear-history">Clear History</button>
+        </div>
+    </div>
+
+    <!-- Link to the JavaScript file -->
+    <script src="script.js"></script>
+    <!-- Link to Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a134812f86.js" crossorigin="anonymous"></script>
+</body>
+</html>
